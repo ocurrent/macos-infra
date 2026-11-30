@@ -60,11 +60,11 @@
     environment:
       PATH: '{{ ansible_env.HOME }}/zfs/bin:{{ homebrew_prefix }}/bin:{{ ansible_env.PATH }}'
 
-  - name: Install base-image for 4.14.4
+  - name: Install base-image for 4.14.5
     import_role:
       name: base-image
     vars:
-      version: 4.14.4
+      version: 4.14.5
       user_name: mac1000
       zfs_pool: obuilder
       default: false
@@ -82,11 +82,11 @@
     environment:
       PATH: '{{ ansible_env.HOME }}/zfs/bin:{{ homebrew_prefix }}/bin:{{ ansible_env.PATH }}'
 
-  - name: Install base-image for 5.5.1
+  - name: Install base-image for 5.5.2
     import_role:
       name: base-image
     vars:
-      version: 5.5.1
+      version: 5.5.2
       user_name: mac1000
       zfs_pool: obuilder
       default: false
