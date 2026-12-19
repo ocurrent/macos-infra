@@ -1,11 +1,11 @@
 ---
 
-# Replace the OCaml 5.5.0 base image on the macOS workers with 5.5.1, and
+# Replace the OCaml 5.5 base image on the macOS workers with 5.5.2, and
 # optionally (re)build the 4.14.4 image on any worker that still lacks it.
 #
 # Does NOT wipe the ZFS pool. The base-image role keys on the short version
-# (e.g. "5.5"), so installing 5.5.1 destroys and rebuilds the existing 5.5
-# dataset (which held 5.5.0). The default image (5.4 -> macos-homebrew) is left
+# (e.g. "5.5"), so installing 5.5.2 destroys and rebuilds the existing 5.5
+# dataset (which held 5.5.1). The default image (5.4 -> macos-homebrew) is left
 # untouched.
 #
 # IMPORTANT: this playbook also clears obuilder's build cache (result /
@@ -18,11 +18,11 @@
 # the cache forces obuilder to re-import the new base images. (base-image and
 # the homebrew/opam download cache under obuilder/cache are preserved.)
 #
-# ALSO REQUIRED, off-box: after a compiler-patch bump (e.g. 5.5.0 -> 5.5.1)
+# ALSO REQUIRED, off-box: after a compiler-patch bump (e.g. 5.5.1 -> 5.5.2)
 # you must re-run ocaml-ci's peeked opam variables. ocaml-ci caches the OCaml
 # patch it peeked from the old base image and pins it into every build's DEPS,
 # so until it re-peeks, macOS jobs fail with
-# `No agreement on ocaml-base-compiler: (invariant) 5.5.1 vs 5.5.0`.
+# `No agreement on ocaml-base-compiler: (invariant) 5.5.2 vs 5.5.1`.
 # See HOWTO-base-images.md step 6 (ocurrent/ocaml-ci#1062).
 #
 # Run one worker at a time, e.g.:
@@ -56,22 +56,22 @@
     register: launchctl_check
     failed_when: not ( launchctl_check.rc == 134 or launchctl_check.rc == 0 )
 
-  - name: Install base-image for 5.5.1
+  - name: Install base-image for 5.5.2
     import_role:
       name: base-image
     vars:
-      version: 5.5.1
+      version: 5.5.2
       user_name: mac1000
       zfs_pool: obuilder
       default: false
     environment:
       PATH: '{{ ansible_env.HOME }}/zfs/bin:{{ homebrew_prefix }}/bin:{{ ansible_env.PATH }}'
 
-  - name: Install base-image for 4.14.4 (opt in with -e install_4144=true)
+  - name: Install base-image for 4.14.5 (opt in with -e install_4144=true)
     import_role:
       name: base-image
     vars:
-      version: 4.14.4
+      version: 4.14.5
       user_name: mac1000
       zfs_pool: obuilder
       default: false
